@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LinkedIn Profile Analyzer</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+  <h1>LinkedIn Profile Analyzer</h1>
+
+  <label for="fileName">Enter Local HTML File Name:</label><br>
+  <input type="text" id="fileName" placeholder="e.g., sample_linkedin_profile.html" />
+  <br>
+  <button id="analyzeBtn">Analyze Profile</button>
+
+  <h2>Results:</h2>
+  <pre id="results">Waiting for input...</pre>
+
+  <script>
+    document.getElementById('analyzeBtn').addEventListener('click', () => {
+      const fileName = document.getElementById('fileName').value;
+
+      axios.post('/analyze-profile', { fileName })
+        .then(response => {
+          document.getElementById('results').textContent = JSON.stringify(response.data, null, 2);
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          document.getElementById('results').textContent = 'Error analyzing profile.';
+        });
+    });
+  </script>
+</body>
+</html>
